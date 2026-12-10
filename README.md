@@ -1,5 +1,9 @@
 # MyCo-Kit
 
+<p align="center">
+  <img src="docs/assets/intro.svg" alt="MyCo-Kit 소개 애니메이션" width="100%">
+</p>
+
 **버섯 폐배지를 자원순환 STEAM 교육 키트로 전환하는 MyCo-Kit의 공식 웹사이트**
 
 [Live Site](https://ornate-beignet-ae6be6.netlify.app/) · [Portfolio Case Study](https://app.notion.com/p/3b68a4915b168192903ec79b6aa214ff)
