@@ -50,14 +50,14 @@ export default function Experience() {
           <SectionReveal>
             <div className="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto">
               <div className="w-full md:w-1/2">
-                <div className="aspect-square bg-white rounded-3xl p-8 shadow-sm flex items-center justify-center relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-blue-50 opacity-50 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                  <img 
-                    src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000&auto=format&fit=crop" 
-                    alt="CAD 도면" 
-                    className="relative z-10 w-full h-full object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" 
-                  />
-                </div>
+                <img
+                  src="/images/molds/library.webp"
+                  alt="몰드 다섯 종과 꺼낸 완성품 예시 그림"
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover rounded-3xl shadow-sm"
+                />
               </div>
               <div className="w-full md:w-1/2">
                 <h2 className="text-3xl font-bold text-forest-soil mb-6">오픈소스 3D 몰드 설계도</h2>
@@ -65,12 +65,12 @@ export default function Experience() {
                   MyCo-Kit은 교육 현장에서 누구나 쉽게 3D 프린터로 균사체 몰드를 제작할 수 있도록 표준 CAD 설계 도면을 오픈소스로 제공합니다.
                   나만의 형태를 설계하고 배양하는 융합형(STEAM) 교육을 실현해보세요.
                 </p>
-                <button className="flex items-center gap-3 px-8 py-4 bg-sprout-moss text-white font-bold rounded-full hover:bg-forest-soil transition-colors">
+                <Link to="/cad" className="inline-flex items-center gap-3 px-8 py-4 bg-sprout-moss text-white font-bold rounded-full hover:bg-forest-soil transition-colors">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                   </svg>
                   표준 도면 다운로드 (STL/STEP)
-                </button>
+                </Link>
               </div>
             </div>
           </SectionReveal>

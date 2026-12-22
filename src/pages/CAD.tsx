@@ -3,8 +3,8 @@ import SectionReveal from '../components/SectionReveal';
 
 /**
  * CAD 다운로드 설정
- * - 각 shape의 downloadUrl을 실제 파일 경로로 교체하세요
- * - 파일은 public/cad/ 폴더에 넣으면 됩니다 (예: '/cad/basic-rect.zip')
+ * - 치수와 파일은 tools/cad/molds.json에서 만듭니다. 크기를 바꾸면 tools/cad/README.md 순서대로 다시 만드세요.
+ * - dimensions는 완성품(몰드 안쪽) 크기입니다.
  */
 const SHAPES = [
   {
@@ -14,12 +14,7 @@ const SHAPES = [
     tag: '입문용',
     tagColor: 'bg-green-50 text-green-700',
     desc: '가장 표준적인 형태로 처음 배양 실험에 적합합니다. 균사체가 고르게 자라 성공률이 높습니다.',
-    icon: (
-      <svg viewBox="0 0 80 60" className="w-full h-full" fill="none">
-        <rect x="8" y="12" width="64" height="36" rx="3" fill="#B8E04A" fillOpacity="0.2" stroke="#B8E04A" strokeWidth="2"/>
-        <text x="40" y="34" textAnchor="middle" fontSize="8" fill="#463A39" fontWeight="bold">120×80</text>
-      </svg>
-    ),
+    image: '/images/molds/basic-rect.webp',
     files: ['STL', 'STEP', 'DXF'],
     downloadUrl: '/cad/basic-rect.zip',
   },
@@ -30,12 +25,7 @@ const SHAPES = [
     tag: '표준',
     tagColor: 'bg-blue-50 text-blue-700',
     desc: '가로세로 비율이 동일한 정사각형 형태. 화분, 코스터, 트레이 등 다양한 용도로 활용됩니다.',
-    icon: (
-      <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
-        <rect x="12" y="12" width="56" height="56" rx="3" fill="#40C7B9" fillOpacity="0.2" stroke="#40C7B9" strokeWidth="2"/>
-        <text x="40" y="42" textAnchor="middle" fontSize="8" fill="#463A39" fontWeight="bold">80×80</text>
-      </svg>
-    ),
+    image: '/images/molds/square.webp',
     files: ['STL', 'STEP'],
     downloadUrl: '/cad/square.zip',
   },
@@ -46,12 +36,7 @@ const SHAPES = [
     tag: '디자인',
     tagColor: 'bg-purple-50 text-purple-700',
     desc: '원형 몰드로 컵받침, 장식용 오브제 등 미적 완성도가 높은 결과물을 만들 수 있습니다.',
-    icon: (
-      <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
-        <circle cx="40" cy="40" r="30" fill="#B8E04A" fillOpacity="0.15" stroke="#B8E04A" strokeWidth="2"/>
-        <text x="40" y="44" textAnchor="middle" fontSize="8" fill="#463A39" fontWeight="bold">Ø90</text>
-      </svg>
-    ),
+    image: '/images/molds/circle.webp',
     files: ['STL', 'STEP'],
     downloadUrl: '/cad/circle.zip',
   },
@@ -62,12 +47,7 @@ const SHAPES = [
     tag: '심화',
     tagColor: 'bg-orange-50 text-orange-700',
     desc: '벌집 구조에서 영감을 받은 육각형 형태. 자연 속 기하학을 배우는 심화 과정에 활용됩니다.',
-    icon: (
-      <svg viewBox="0 0 80 80" className="w-full h-full" fill="none">
-        <polygon points="40,8 68,24 68,56 40,72 12,56 12,24" fill="#FEECA7" fillOpacity="0.4" stroke="#88603D" strokeWidth="2"/>
-        <text x="40" y="44" textAnchor="middle" fontSize="7" fill="#463A39" fontWeight="bold">육각형</text>
-      </svg>
-    ),
+    image: '/images/molds/hexagon.webp',
     files: ['STL', 'STEP', 'DXF'],
     downloadUrl: '/cad/hexagon.zip',
   },
@@ -78,12 +58,7 @@ const SHAPES = [
     tag: '고급',
     tagColor: 'bg-rose-50 text-rose-700',
     desc: '위쪽이 둥근 아치 형태로 책꽂이, 미니 화분 등 실용적인 오브제 제작에 적합합니다.',
-    icon: (
-      <svg viewBox="0 0 80 70" className="w-full h-full" fill="none">
-        <path d="M12 60 L12 32 Q12 8 40 8 Q68 8 68 32 L68 60 Z" fill="#40C7B9" fillOpacity="0.15" stroke="#40C7B9" strokeWidth="2"/>
-        <text x="40" y="52" textAnchor="middle" fontSize="7" fill="#463A39" fontWeight="bold">아치형</text>
-      </svg>
-    ),
+    image: '/images/molds/arch.webp',
     files: ['STL', 'STEP'],
     downloadUrl: '/cad/arch.zip',
   },
@@ -140,7 +115,7 @@ export default function CAD() {
             <div className="text-center mb-14">
               <span className="text-sprout-moss font-bold text-sm uppercase tracking-wider">Mold Library</span>
               <h2 className="text-3xl font-black text-forest-soil mt-3">몰드 라이브러리</h2>
-              <p className="text-neutral-400 mt-2 text-sm">* 파일 준비 중인 항목은 곧 업데이트됩니다</p>
+              <p className="text-neutral-400 mt-2 text-sm">크기는 완성품(몰드 안쪽) 기준입니다. 그림은 설계 파일로 만든 예시이며 실물 사진이 아닙니다.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -150,11 +125,22 @@ export default function CAD() {
                   className="group border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white"
                 >
                   {/* 형태 미리보기 */}
-                  <div className="h-44 bg-neutral-50 flex items-center justify-center p-8 group-hover:bg-spore-cream-light transition-colors">
-                    <div className="w-28 h-28">
-                      {shape.icon}
+                  {shape.image ? (
+                    <img
+                      src={shape.image}
+                      alt={`${shape.name} 몰드와 꺼낸 완성품 예시 그림`}
+                      width={960}
+                      height={640}
+                      loading="lazy"
+                      className="w-full aspect-[3/2] object-cover"
+                    />
+                  ) : (
+                    <div className="aspect-[3/2] bg-neutral-50 flex items-center justify-center p-8 group-hover:bg-spore-cream-light transition-colors">
+                      <div className="w-28 h-28">
+                        {shape.icon}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* 정보 */}
                   <div className="p-6">
