@@ -61,7 +61,7 @@ def check(mold, step):
     print(f"{mold['id']}: 완성품 {[round(x, 1) for x in inside]} · 바깥 {[round(x, 1) for x in size]} · 플라스틱 {vol / 1000:.1f} cm3{note}")
 
 
-ids = set(re.findall(r"downloadUrl: '/cad/([\w-]+)\.zip'", (ROOT / "src/pages/CAD.tsx").read_text(encoding="utf-8")))
+ids = set(re.findall(r"downloadUrl: asset\('/cad/([\w-]+)\.zip'\)", (ROOT / "src/pages/CAD.tsx").read_text(encoding="utf-8")))
 assert ids == {m["id"] for m in SPEC["molds"]}, f"페이지의 다운로드 목록과 몰드 목록이 다르다: {ids}"
 for m in SPEC["molds"]:
     check(m, "--step" in sys.argv)

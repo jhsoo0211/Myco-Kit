@@ -9,6 +9,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from './ui/navigation-menu';
+import { asset } from '../config/asset';
 
 const NAV_ITEMS = {
   about: [
@@ -84,7 +85,7 @@ export default function Navbar() {
           {/* 로고 — 항상 black 버전 (배경이 항상 흰색) */}
           <Link to="/" className="flex items-center gap-2 relative z-10 group shrink-0">
             <img
-              src="/logos/마이코키트_combination_mark_black.png"
+              src={asset('/logos/마이코키트_combination_mark_black.png')}
               alt="MyCo-Kit Logo"
               className="h-8 md:h-10 w-auto transition-transform group-hover:scale-105"
             />
@@ -216,7 +217,7 @@ export default function Navbar() {
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <div className="absolute top-0 right-0 h-full w-[300px] max-w-[85vw] bg-white shadow-2xl flex flex-col">
             <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
-              <img src="/logos/마이코키트_combination_mark_black.png" alt="MyCo-Kit" className="h-8" />
+              <img src={asset('/logos/마이코키트_combination_mark_black.png')} alt="MyCo-Kit" className="h-8" />
               <button
                 onClick={() => setMobileOpen(false)}
                 className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center"

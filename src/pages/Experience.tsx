@@ -1,6 +1,7 @@
 import SectionReveal from '../components/SectionReveal';
 import TextReveal from '../components/TextReveal';
 import { Link } from 'react-router-dom';
+import { asset } from '../config/asset';
 
 export default function Experience() {
   return (
@@ -51,7 +52,7 @@ export default function Experience() {
             <div className="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto">
               <div className="w-full md:w-1/2">
                 <img
-                  src="/images/molds/library.webp"
+                  src={asset('/images/molds/library.webp')}
                   alt="몰드 다섯 종과 꺼낸 완성품 예시 그림"
                   width={1200}
                   height={900}

@@ -6,7 +6,7 @@
 
 **버섯 폐배지를 자원순환 STEAM 교육 키트로 전환하는 MyCo-Kit의 공식 웹사이트**
 
-[Live Site](https://ornate-beignet-ae6be6.netlify.app/) · [Portfolio Case Study](https://app.notion.com/p/3b68a4915b168192903ec79b6aa214ff)
+[Live Site](https://jhsoo0211.github.io/Myco-Kit/) · [Portfolio Case Study](https://app.notion.com/p/3b68a4915b168192903ec79b6aa214ff)
 
 MyCo-Kit은 균사체 흡음재 아이디어에서 출발해 수요, 원가, 위생, 운영 조건을 검토한 뒤 **버섯 폐배지 기반 교육 키트**로 피벗한 프로젝트입니다. 이 저장소는 문제 정의, 제품 흐름, 교육 가치와 팀 활동을 설명하는 14페이지 웹 MVP를 담고 있습니다.
 
@@ -49,6 +49,8 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+`main`에 병합하면 GitHub Actions가 [GitHub Pages](https://jhsoo0211.github.io/Myco-Kit/)에 올립니다. 하위 경로에서 열리므로 `public/` 파일은 `asset('/images/…')`로 부르세요.
 
 ## Evidence and Boundaries
 
