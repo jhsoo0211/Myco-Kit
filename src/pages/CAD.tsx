@@ -1,5 +1,6 @@
 import TextReveal from '../components/TextReveal';
 import SectionReveal from '../components/SectionReveal';
+import { asset } from '../config/asset';
 
 /**
  * CAD 다운로드 설정
@@ -14,9 +15,9 @@ const SHAPES = [
     tag: '입문용',
     tagColor: 'bg-green-50 text-green-700',
     desc: '가장 표준적인 형태로 처음 배양 실험에 적합합니다. 균사체가 고르게 자라 성공률이 높습니다.',
-    image: '/images/molds/basic-rect.webp',
+    image: asset('/images/molds/basic-rect.webp'),
     files: ['STL', 'STEP', 'DXF'],
-    downloadUrl: '/cad/basic-rect.zip',
+    downloadUrl: asset('/cad/basic-rect.zip'),
   },
   {
     id: 'square',
@@ -25,9 +26,9 @@ const SHAPES = [
     tag: '표준',
     tagColor: 'bg-blue-50 text-blue-700',
     desc: '가로세로 비율이 동일한 정사각형 형태. 화분, 코스터, 트레이 등 다양한 용도로 활용됩니다.',
-    image: '/images/molds/square.webp',
+    image: asset('/images/molds/square.webp'),
     files: ['STL', 'STEP'],
-    downloadUrl: '/cad/square.zip',
+    downloadUrl: asset('/cad/square.zip'),
   },
   {
     id: 'circle',
@@ -36,9 +37,9 @@ const SHAPES = [
     tag: '디자인',
     tagColor: 'bg-purple-50 text-purple-700',
     desc: '원형 몰드로 컵받침, 장식용 오브제 등 미적 완성도가 높은 결과물을 만들 수 있습니다.',
-    image: '/images/molds/circle.webp',
+    image: asset('/images/molds/circle.webp'),
     files: ['STL', 'STEP'],
-    downloadUrl: '/cad/circle.zip',
+    downloadUrl: asset('/cad/circle.zip'),
   },
   {
     id: 'hexagon',
@@ -47,9 +48,9 @@ const SHAPES = [
     tag: '심화',
     tagColor: 'bg-orange-50 text-orange-700',
     desc: '벌집 구조에서 영감을 받은 육각형 형태. 자연 속 기하학을 배우는 심화 과정에 활용됩니다.',
-    image: '/images/molds/hexagon.webp',
+    image: asset('/images/molds/hexagon.webp'),
     files: ['STL', 'STEP', 'DXF'],
-    downloadUrl: '/cad/hexagon.zip',
+    downloadUrl: asset('/cad/hexagon.zip'),
   },
   {
     id: 'arch',
@@ -58,9 +59,9 @@ const SHAPES = [
     tag: '고급',
     tagColor: 'bg-rose-50 text-rose-700',
     desc: '위쪽이 둥근 아치 형태로 책꽂이, 미니 화분 등 실용적인 오브제 제작에 적합합니다.',
-    image: '/images/molds/arch.webp',
+    image: asset('/images/molds/arch.webp'),
     files: ['STL', 'STEP'],
-    downloadUrl: '/cad/arch.zip',
+    downloadUrl: asset('/cad/arch.zip'),
   },
   {
     id: 'custom',
@@ -163,7 +164,7 @@ export default function CAD() {
                     {/* 다운로드 버튼 */}
                     {shape.isCustom ? (
                       <a
-                        href="/contact"
+                        href={asset('/contact')}
                         className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-substrate-brown text-substrate-brown font-bold text-sm hover:bg-substrate-brown hover:text-white transition-colors"
                       >
                         커스텀 제작 문의하기

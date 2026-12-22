@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { asset } from '../config/asset';
 
 const FOOTER_LINKS = [
   { label: '브랜드 스토리', to: '/story' },
@@ -17,7 +18,7 @@ export default function Footer() {
           {/* 로고 & 소개 */}
           <div className="shrink-0">
             <img
-              src="/logos/마이코키트_combination_mark_white.png"
+              src={asset('/logos/마이코키트_combination_mark_white.png')}
               alt="MyCo-Kit"
               className="h-9 md:h-10 mb-4"
             />
