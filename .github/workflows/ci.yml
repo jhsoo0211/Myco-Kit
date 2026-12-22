@@ -14,7 +14,5 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # The current package-lock is out of sync with package.json.
-      # Validate the source build without rewriting repository state in CI.
-      - run: npm install --package-lock=false --no-audit --no-fund
+      - run: npm ci
       - run: npm run build
